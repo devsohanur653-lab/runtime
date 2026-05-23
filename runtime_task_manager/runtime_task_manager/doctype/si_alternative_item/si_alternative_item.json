@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-05-22 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_type",
+  "item_code",
+  "description",
+  "col_break_1",
+  "weight",
+  "purity",
+  "carat",
+  "pcs",
+  "sb_valuation",
+  "rate",
+  "amount",
+  "col_break_2",
+  "lot_batch",
+  "purchase_entry",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Item Type",
+   "options": "\nOld Gold\nRaw Materials\nStones/Diamonds\nPolki\nApproved Valuables\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Weight (gm)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "purity",
+   "fieldtype": "Float",
+   "label": "Purity",
+   "precision": "2",
+   "description": "Gold purity (e.g., 22, 18, 14)"
+  },
+  {
+   "fieldname": "carat",
+   "fieldtype": "Float",
+   "label": "Carat",
+   "precision": "2",
+   "description": "For diamonds/stones"
+  },
+  {
+   "fieldname": "pcs",
+   "fieldtype": "Int",
+   "label": "Pieces"
+  },
+  {
+   "fieldname": "sb_valuation",
+   "fieldtype": "Section Break",
+   "label": "Valuation"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lot_batch",
+   "fieldtype": "Data",
+   "label": "Lot/Batch No"
+  },
+  {
+   "fieldname": "purchase_entry",
+   "fieldtype": "Link",
+   "label": "Purchase Entry",
+   "options": "Purchase Receipt",
+   "read_only": 1,
+   "description": "Auto-created Purchase Receipt for this item"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-22 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Runtime Task Manager",
+ "name": "SI Alternative Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

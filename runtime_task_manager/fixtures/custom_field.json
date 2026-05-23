@@ -1,0 +1,242 @@
+[
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_gc_task",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_gc_task",
+  "fieldtype": "Link",
+  "insert_after": "customer",
+  "label": "GC Task",
+  "options": "GC Task",
+  "read_only": 0,
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gc_section",
+  "dt": "Serial No",
+  "fieldname": "custom_gc_section",
+  "fieldtype": "Section Break",
+  "insert_after": "warranty_period",
+  "label": "GC / Reprocess Details",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_melt_date",
+  "dt": "Serial No",
+  "fieldname": "custom_melt_date",
+  "fieldtype": "Date",
+  "insert_after": "custom_gc_section",
+  "label": "Melt Date",
+  "description": "Date when this serial was melted/reprocessed from GC Task",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_mi_number",
+  "dt": "Serial No",
+  "fieldname": "custom_mi_number",
+  "fieldtype": "Data",
+  "insert_after": "custom_melt_date",
+  "label": "MI Number",
+  "description": "Format: MI-{FY}-{price/100}-{month}",
+  "read_only": 1,
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gc_col_break",
+  "dt": "Serial No",
+  "fieldname": "custom_gc_col_break",
+  "fieldtype": "Column Break",
+  "insert_after": "custom_mi_number",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_last_seen_by",
+  "dt": "Serial No",
+  "fieldname": "custom_last_seen_by",
+  "fieldtype": "Link",
+  "insert_after": "custom_gc_col_break",
+  "label": "Last Seen By",
+  "options": "Customer",
+  "description": "Customer to whom the product was shown through PWA/GC Task",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_shown_by",
+  "dt": "Serial No",
+  "fieldname": "custom_shown_by",
+  "fieldtype": "Link",
+  "insert_after": "custom_last_seen_by",
+  "label": "Shown By",
+  "options": "Employee",
+  "description": "Employee who showed the product through PWA or created the GC Task",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gc_weights_section",
+  "dt": "Serial No",
+  "fieldname": "custom_gc_weights_section",
+  "fieldtype": "Section Break",
+  "insert_after": "custom_shown_by",
+  "label": "Weight & Purity Details",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gold_weight",
+  "dt": "Serial No",
+  "fieldname": "custom_gold_weight",
+  "fieldtype": "Float",
+  "insert_after": "custom_gc_weights_section",
+  "label": "Gold Weight (gm)",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gold_purity",
+  "dt": "Serial No",
+  "fieldname": "custom_gold_purity",
+  "fieldtype": "Float",
+  "insert_after": "custom_gold_weight",
+  "label": "Gold Purity",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_diamond_weight",
+  "dt": "Serial No",
+  "fieldname": "custom_diamond_weight",
+  "fieldtype": "Float",
+  "insert_after": "custom_gold_purity",
+  "label": "Diamond Weight (ct)",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gc_weights_col_break",
+  "dt": "Serial No",
+  "fieldname": "custom_gc_weights_col_break",
+  "fieldtype": "Column Break",
+  "insert_after": "custom_diamond_weight",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_stone_weight",
+  "dt": "Serial No",
+  "fieldname": "custom_stone_weight",
+  "fieldtype": "Float",
+  "insert_after": "custom_gc_weights_col_break",
+  "label": "Stone Weight (ct)",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_polki_weight",
+  "dt": "Serial No",
+  "fieldname": "custom_polki_weight",
+  "fieldtype": "Float",
+  "insert_after": "custom_stone_weight",
+  "label": "Polki Weight (ct)",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_pcs",
+  "dt": "Serial No",
+  "fieldname": "custom_pcs",
+  "fieldtype": "Int",
+  "insert_after": "custom_polki_weight",
+  "label": "Pieces",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Serial No-custom_gc_task_link",
+  "dt": "Serial No",
+  "fieldname": "custom_gc_task_link",
+  "fieldtype": "Link",
+  "insert_after": "custom_pcs",
+  "label": "GC Task",
+  "options": "GC Task",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_alternative_settlement_section",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_alternative_settlement_section",
+  "fieldtype": "Section Break",
+  "insert_after": "terms",
+  "label": "Alternative Settlement",
+  "collapsible": 1,
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_is_alternative_settlement",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_is_alternative_settlement",
+  "fieldtype": "Check",
+  "insert_after": "custom_alternative_settlement_section",
+  "label": "Is Alternative Settlement",
+  "description": "Enable to accept old gold, raw materials, stones, or other valuables as payment",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_alternative_settlement_status",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_alternative_settlement_status",
+  "fieldtype": "Select",
+  "insert_after": "custom_is_alternative_settlement",
+  "label": "Settlement Status",
+  "options": "\nPending\nPartially Processed\nProcessed",
+  "depends_on": "eval:doc.custom_is_alternative_settlement",
+  "read_only": 1,
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_alternative_items",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_alternative_items",
+  "fieldtype": "Table",
+  "insert_after": "custom_alternative_settlement_status",
+  "label": "Alternative Settlement Items",
+  "options": "SI Alternative Item",
+  "depends_on": "eval:doc.custom_is_alternative_settlement",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_alternative_total",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_alternative_total",
+  "fieldtype": "Currency",
+  "insert_after": "custom_alternative_items",
+  "label": "Alternative Settlement Total",
+  "read_only": 1,
+  "depends_on": "eval:doc.custom_is_alternative_settlement",
+  "module": "Runtime Task Manager"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "Sales Invoice-custom_cash_amount",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_cash_amount",
+  "fieldtype": "Currency",
+  "insert_after": "custom_alternative_total",
+  "label": "Cash/Bank Amount",
+  "read_only": 1,
+  "description": "Remaining amount to be paid via cash/bank (Grand Total - Alternative Total)",
+  "depends_on": "eval:doc.custom_is_alternative_settlement",
+  "module": "Runtime Task Manager"
+ }
+]

@@ -1,0 +1,169 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"rtm_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Runtime Task Manager</b></span>\",\"col\":12}},{\"id\":\"rtm_spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"rtm_sc_gc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"GC Task\",\"col\":4}},{\"id\":\"rtm_sc_rj\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Runtime Job\",\"col\":4}},{\"id\":\"rtm_sc_ledger\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Runtime Job Ledger\",\"col\":4}},{\"id\":\"rtm_card_txn\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":12}},{\"id\":\"rtm_card_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":6}},{\"id\":\"rtm_card_logs\",\"type\":\"card\",\"data\":{\"card_name\":\"Logs & Audit\",\"col\":6}},{\"id\":\"rtm_card_settings\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":12}}]",
+ "creation": "2026-05-22 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "money",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Runtime Task Manager",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 2,
+   "onboard": 1,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GC Task",
+   "link_count": 0,
+   "link_to": "GC Task",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Runtime Job",
+   "link_count": 0,
+   "link_to": "Runtime Job",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Runtime Job Ledger",
+   "link_count": 0,
+   "link_to": "Runtime Job Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Alternative Settlement Report",
+   "link_count": 0,
+   "link_to": "Alternative Settlement Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logs & Audit",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GC Task Log",
+   "link_count": 0,
+   "link_to": "GC Task Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Runtime Job Log",
+   "link_count": 0,
+   "link_to": "Runtime Job Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Time Bound Access",
+   "link_count": 0,
+   "link_to": "Time Bound Access",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-05-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Runtime Task Manager",
+ "name": "Runtime Task Manager",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Sales User"
+  }
+ ],
+ "sequence_id": 16,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "format": "{} Open",
+   "label": "GC Task",
+   "link_to": "GC Task",
+   "stats_filter": "{\"docstatus\":0}",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "format": "{} Open",
+   "label": "Runtime Job",
+   "link_to": "Runtime Job",
+   "stats_filter": "{\"docstatus\":0}",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "label": "Runtime Job Ledger",
+   "link_to": "Runtime Job Ledger",
+   "type": "Report"
+  }
+ ],
+ "title": "Runtime Task Manager"
+}

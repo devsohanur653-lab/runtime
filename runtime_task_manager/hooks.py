@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -43,8 +43,15 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_js = {
+	"GC Task": "runtime_task_manager/doctype/gc_task/gc_task.js",
+	"Runtime Job": "runtime_task_manager/doctype/runtime_job/runtime_job.js",
+	"Sales Invoice": "public/js/sales_invoice.js",
+}
+doctype_list_js = {
+	"GC Task": "runtime_task_manager/doctype/gc_task/gc_task_list.js",
+	"Runtime Job": "runtime_task_manager/doctype/runtime_job/runtime_job_list.js",
+}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -137,34 +144,22 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Invoice": {
+		"validate": "runtime_task_manager.events.sales_invoice.validate",
+		"on_submit": "runtime_task_manager.events.sales_invoice.on_submit",
+		"on_cancel": "runtime_task_manager.events.sales_invoice.on_cancel"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"runtime_task_manager.tasks.all"
-# 	],
-# 	"daily": [
-# 		"runtime_task_manager.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"runtime_task_manager.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"runtime_task_manager.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"runtime_task_manager.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"runtime_task_manager.runtime_task_manager.doctype.time_bound_access.time_bound_access.expire_time_bound_access"
+	]
+}
 
 # Testing
 # -------
@@ -247,3 +242,15 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# Fixtures
+# --------
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [["module", "=", "Runtime Task Manager"]]
+	},
+	{
+		"dt": "Workspace",
+		"filters": [["module", "=", "Runtime Task Manager"]]
+	},
+]

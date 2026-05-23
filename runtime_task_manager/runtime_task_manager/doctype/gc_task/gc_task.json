@@ -1,0 +1,379 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-09 17:22:21.218116",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "party_type",
+  "party_name",
+  "col_break_1",
+  "posting_date",
+  "sales_person",
+  "gc_status",
+  "layaway_link",
+  "col_break_2",
+  "delivery_date",
+  "delivery_status",
+  "remarks",
+  "sb_items",
+  "items",
+  "sb_discount",
+  "discount_amount",
+  "discount_percentage",
+  "sb_totals",
+  "total",
+  "col_break_totals",
+  "grand_total",
+  "rounded_total",
+  "rt_total",
+  "si_total",
+  "sb_payments",
+  "col_break_rt_totals",
+  "payment_entry",
+  "paid_status",
+  "sb_return",
+  "is_returned",
+  "return_serial_no",
+  "return_date",
+  "col_break_return",
+  "return_status",
+  "amount_owed",
+  "return_purchase_order",
+  "sb_more_info",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "GC-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GC-.YYYY.-.####",
+   "reqd": 1
+  },
+  {
+   "default": "Lakshmi Narain Diamond (India) Pvt. Ltd.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Party Type",
+   "options": "\nCustomer\nSupplier\nShareholder\nEmployee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Party",
+   "options": "party_type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "label": "Sales Person",
+   "options": "Sales Person",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Open",
+   "fieldname": "gc_status",
+   "fieldtype": "Select",
+   "label": "GC Status",
+   "options": "\nOpen\nPartially Paid\nProcessed\nClosed\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layaway_link",
+   "fieldtype": "Link",
+   "label": "Layaway Reference",
+   "no_copy": 1,
+   "options": "Sales Order",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.delivery_status==\"Delivered\"",
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "delivery_status",
+   "fieldtype": "Select",
+   "label": "Delivery Status",
+   "options": "\nPending\nDelivered"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "sb_items",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "GC Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_discount",
+   "fieldtype": "Section Break",
+   "label": "Discount"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "discount_amount",
+   "fieldtype": "Currency",
+   "label": "Discount Amount"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "discount_percentage",
+   "fieldtype": "Percent",
+   "label": "Discount %"
+  },
+  {
+   "fieldname": "sb_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rounded_total",
+   "fieldtype": "Currency",
+   "label": "Rounded Total",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Sum of allocated amounts from RT payment entries",
+   "fieldname": "rt_total",
+   "fieldtype": "Currency",
+   "label": "RT Total",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Sum of Sales Invoice amounts linked to this GC",
+   "fieldname": "si_total",
+   "fieldtype": "Currency",
+   "label": "SI Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_payments",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "fieldname": "col_break_rt_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "payment_entry",
+   "fieldtype": "Table",
+   "label": "Payment Entries",
+   "options": "GC Payment Entry"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "paid_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nDraft\nPartly Paid\nPaid\nOver Paid",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "sb_return",
+   "fieldtype": "Section Break",
+   "label": "Return Details"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "is_returned",
+   "fieldtype": "Check",
+   "label": "Is Returned"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_returned",
+   "fieldname": "return_serial_no",
+   "fieldtype": "Data",
+   "label": "Return Serial No",
+   "mandatory_depends_on": "eval:doc.is_returned && doc.return_status=='Processed'"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_returned",
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "label": "Return Date"
+  },
+  {
+   "fieldname": "col_break_return",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Unprocessed",
+   "depends_on": "eval:doc.is_returned",
+   "fieldname": "return_status",
+   "fieldtype": "Select",
+   "label": "Return Status",
+   "options": "\nUnprocessed\nProcessed"
+  },
+  {
+   "depends_on": "eval:doc.is_returned",
+   "description": "Amount owed by company to customer",
+   "fieldname": "amount_owed",
+   "fieldtype": "Currency",
+   "label": "Amount Owed",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_returned && doc.return_status=='Processed'",
+   "fieldname": "return_purchase_order",
+   "fieldtype": "Link",
+   "label": "Return Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_more_info",
+   "fieldtype": "Section Break",
+   "label": "More Info"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "GC Task",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-05-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Runtime Task Manager",
+ "name": "GC Task",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
