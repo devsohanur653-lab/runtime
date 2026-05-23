@@ -5,120 +5,237 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "item_code",
-  "item_name",
   "serial_no",
+  "item_code",
   "description",
-  "col_break_1",
-  "qty",
-  "uom",
-  "weight",
+  "category",
+  "image",
+  "sb_weights",
+  "gross_wt",
   "purity",
-  "carat",
-  "pcs",
-  "col_break_2",
+  "metal",
+  "pure_gold",
+  "metal_net_wt",
+  "diamond_weight",
+  "clarity",
+  "colour",
+  "diamond_wt_ct",
+  "stone_weight",
+  "stone_wt_ct",
+  "sb_pricing",
+  "si_metal_wt",
+  "tag_price",
+  "si_dia_wt",
   "rate",
-  "amount"
+  "si_stone_wt",
+  "qty",
+  "amount",
+  "sb_status",
+  "item_status"
  ],
  "fields": [
   {
-   "fieldname": "item_code",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Item Code",
-   "options": "Item",
-   "reqd": 1
-  },
-  {
-   "fetch_from": "item_code.item_name",
-   "fieldname": "item_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Item Name",
-   "read_only": 1
-  },
-  {
+   "columns": 2,
    "fieldname": "serial_no",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Serial No",
-   "options": "Serial No"
+   "options": "Serial No",
+   "reqd": 1
   },
   {
-   "fetch_from": "item_code.description",
+   "columns": 2,
+   "fetch_from": "serial_no.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.description",
    "fieldname": "description",
-   "fieldtype": "Text Editor",
-   "label": "Description"
+   "fieldtype": "Data",
+   "label": "Description",
+   "read_only": 1
   },
   {
-   "fieldname": "col_break_1",
-   "fieldtype": "Column Break"
+   "columns": 1,
+   "fetch_from": "serial_no.custom_category",
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Category",
+   "read_only": 1
   },
   {
+   "fetch_from": "serial_no.custom_image",
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_weights",
+   "fieldtype": "Section Break",
+   "label": "Weights"
+  },
+  {
+   "columns": 1,
+   "fetch_from": "serial_no.custom_gross_wt",
+   "fieldname": "gross_wt",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Gross Wt (g)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.custom_purity",
+   "fieldname": "purity",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Purity"
+  },
+  {
+   "fetch_from": "serial_no.custom_metal",
+   "fieldname": "metal",
+   "fieldtype": "Data",
+   "label": "Metal"
+  },
+  {
+   "fetch_from": "serial_no.custom_pure_gold",
+   "fieldname": "pure_gold",
+   "fieldtype": "Float",
+   "label": "Pure Gold (g)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.custom_metal_net_wt",
+   "fieldname": "metal_net_wt",
+   "fieldtype": "Float",
+   "label": "Net Metal Wt (g)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.custom_diamond_weight",
+   "fieldname": "diamond_weight",
+   "fieldtype": "Float",
+   "label": "Diamond Wt (g)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.custom_clarity",
+   "fieldname": "clarity",
+   "fieldtype": "Data",
+   "label": "Clarity"
+  },
+  {
+   "fetch_from": "serial_no.custom_colour",
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "label": "Colour"
+  },
+  {
+   "fetch_from": "serial_no.custom_diamond_weightct",
+   "fieldname": "diamond_wt_ct",
+   "fieldtype": "Float",
+   "label": "Diamond Wt (ct)",
+   "precision": "3"
+  },
+  {
+   "fetch_from": "serial_no.custom_stone_weight",
+   "fieldname": "stone_weight",
+   "fieldtype": "Float",
+   "label": "Stone Wt (g)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.custom_stone_weight_ct",
+   "fieldname": "stone_wt_ct",
+   "fieldtype": "Float",
+   "label": "Stone Wt (ct)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "sb_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "default": "0",
+   "description": "Metal weight (grams) that has been moved to a Sales Invoice. Incremented by SI flow.",
+   "fieldname": "si_metal_wt",
+   "fieldtype": "Float",
+   "label": "SI Metal Wt",
+   "precision": "3"
+  },
+  {
+   "fetch_from": "serial_no.custom_tag_price",
+   "fieldname": "tag_price",
+   "fieldtype": "Currency",
+   "label": "Tag Price",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Diamond weight (carats) that has been moved to a Sales Invoice.",
+   "fieldname": "si_dia_wt",
+   "fieldtype": "Float",
+   "label": "SI Diamond Wt (ct)",
+   "precision": "3"
+  },
+  {
+   "columns": 2,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate"
+  },
+  {
+   "default": "0",
+   "description": "Stone weight (carats) that has been moved to a Sales Invoice.",
+   "fieldname": "si_stone_wt",
+   "fieldtype": "Float",
+   "label": "SI Stone Wt (ct)",
+   "precision": "3"
+  },
+  {
+   "columns": 1,
    "default": "1",
    "fieldname": "qty",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Qty",
-   "reqd": 1
+   "label": "Qty"
   },
   {
-   "fetch_from": "item_code.stock_uom",
-   "fieldname": "uom",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "UOM",
-   "options": "UOM",
-   "read_only": 1
-  },
-  {
-   "fieldname": "weight",
-   "fieldtype": "Float",
-   "label": "Weight (gm)",
-   "description": "Gross weight in grams"
-  },
-  {
-   "fieldname": "purity",
-   "fieldtype": "Float",
-   "label": "Purity",
-   "description": "Gold purity (22, 18, 14, etc)"
-  },
-  {
-   "fieldname": "carat",
-   "fieldtype": "Float",
-   "label": "Carat",
-   "description": "Diamond/Stone carat"
-  },
-  {
-   "fieldname": "pcs",
-   "fieldtype": "Int",
-   "label": "Pcs",
-   "description": "Number of pieces"
-  },
-  {
-   "fieldname": "col_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "rate",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Rate",
-   "options": "currency"
-  },
-  {
+   "columns": 2,
    "fieldname": "amount",
    "fieldtype": "Currency",
    "in_list_view": 1,
    "label": "Amount",
-   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "columns": 1,
+   "default": "Pending",
+   "fieldname": "item_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Item Status",
+   "options": "\nPending\nPartly Sold\nMelted\nSold",
    "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-04-09 17:22:21.218116",
+ "modified": "2026-05-23 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Runtime Task Manager",
  "name": "GC Item",
