@@ -5,3 +5,15 @@
 tags
 node_modules
 __pycache__
+
+# Development & Planning files (do not push to production)
+PLAN.md
+TASK_LIST.md
+MANUAL_TEST_PLAN_BN.md
+CLAUDE.md
+*.pdf
+.claude/
+
+# IDE
+.vscode/
+.idea/
