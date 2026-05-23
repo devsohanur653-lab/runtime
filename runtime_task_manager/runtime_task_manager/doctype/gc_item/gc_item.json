@@ -7,9 +7,16 @@
  "field_order": [
   "item_code",
   "item_name",
+  "serial_no",
   "description",
+  "col_break_1",
   "qty",
   "uom",
+  "weight",
+  "purity",
+  "carat",
+  "pcs",
+  "col_break_2",
   "rate",
   "amount"
  ],
@@ -31,10 +38,21 @@
    "read_only": 1
   },
   {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Serial No",
+   "options": "Serial No"
+  },
+  {
    "fetch_from": "item_code.description",
    "fieldname": "description",
    "fieldtype": "Text Editor",
    "label": "Description"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "1",
@@ -52,6 +70,34 @@
    "label": "UOM",
    "options": "UOM",
    "read_only": 1
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight (gm)",
+   "description": "Gross weight in grams"
+  },
+  {
+   "fieldname": "purity",
+   "fieldtype": "Float",
+   "label": "Purity",
+   "description": "Gold purity (22, 18, 14, etc)"
+  },
+  {
+   "fieldname": "carat",
+   "fieldtype": "Float",
+   "label": "Carat",
+   "description": "Diamond/Stone carat"
+  },
+  {
+   "fieldname": "pcs",
+   "fieldtype": "Int",
+   "label": "Pcs",
+   "description": "Number of pieces"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "rate",
